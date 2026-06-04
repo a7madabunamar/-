@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>سلة التسوق</title>
+    <link rel="stylesheet" href="الستايل.css">
+</head>
+<body>
+
+<nav>
+    <img src="musiqati.png" class="logo-img">
+</nav>
+
+<div class="page">
+    <h1>سلة المشتريات</h1>
+    <div id="cart-list"></div>
+    
+    <div id="cart-summary" style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display:none;">
+        <h3 style="margin-bottom: 1rem;">المجموع الإجمالي: <span id="total-price" style="color: #E63946;">0 دينار</span></h3>
+        <button class="btn-red" style="max-width: 250px;" onclick="checkout()">تاكيد الشراء </button>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <a href="الرئيسيه.html" class="bnav-item"><p>الرئيسية</p></a>
+    <a href="المتجر.html" class="bnav-item"><p>المتجر</p></a>
+    <a href="العروض.html" class="bnav-item"><p>العروض</p></a>
+    <a href="السله.html" class="bnav-item"><p>السلة (<span id="cnt">0</span>)</p></a>
+    <a href="الخدمات.html" class="bnav-item"><p>الخدمات</p></a>
+    <a href="من_نحن.html" class="bnav-item"><p>من نحن</p></a>
+    <a href="تواصل.html" class="bnav-item"><p>تواصل</p></a>
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem('musiqati_cart')) || [];
+    if (localStorage.getItem('musiqati_light') === 'true') document.body.classList.add('light');
+    document.body.style.fontSize = (localStorage.getItem('musiqati_font') || 16) + 'px';
+
+    document.addEventListener("DOMContentLoaded", function() {
+        updateCartCount();
+        renderCartPage();
+    });
+
+    function updateCartCount() {
+        document.getElementById('cnt').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function renderCartPage() {
+        let cartList = document.getElementById('cart-list');
+        let cartSummary = document.getElementById('cart-summary');
+        
+        if (cart.length === 0) {
+            cartList.innerHTML = '<p style="text-align:center; color:#A0A0B0;">السلة فارغة .</p>';
+            cartSummary.style.display = 'none';
+            return;
+        }
+        
+        cartSummary.style.display = 'block';
+        cartList.innerHTML = '';
+        let total = 0;
+        
+        cart.forEach((item, index) => {
+            total += item.price * item.qty;
+            cartList.innerHTML += `
+                <div class="cart-item">
+                    <div><strong>${item.name}</strong> <small>(عدد: ${item.qty})</small></div>
+                    <div>
+                        <span style="color:#E63946; margin-left:15px;">${item.price * item.qty} دينار</span>
+                        <button class="btn-delete" onclick="removeItem(${index})">حذف</button>
+                    </div>
+                </div>`;
+        });
+        document.getElementById('total-price').textContent = total + " دينار";
+    }
+
+    function removeItem(index) {
+        cart.splice(index, 1);
+        localStorage.setItem('musiqati_cart', JSON.stringify(cart));
+        updateCartCount();
+        renderCartPage();
+    }
+
+    function checkout() {
+        alert('تمت عملية الشراء بنجاح ');
+        cart = [];
+        localStorage.setItem('musiqati_cart', JSON.stringify(cart));
+        updateCartCount();
+        renderCartPage();
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>العروض</title>
+    <link rel="stylesheet" href="الستايل.css">
+</head>
+<body>
+
+<nav>
+    <img src="musiqati.png" class="logo-img">
+</nav>
+
+<div class="page">
+    <h1>أقوى عروض اليوم</h1>
+    <div class="grid">
+        <div class="card">
+            <div class="card-img">🎁</div>
+            <p>باقة المبتدئين</p>
+            <p class="card-price">49 دينار</p>
+            <button class="btn-red" onclick="addToCart('باقة المبتدئين', 49)">أضف للسلة</button>
+        </div>
+        <div class="card">
+            <div class="card-img">🏆</div>
+            <p>باقة المحترفين </p>
+            <p class="card-price">199 دينار</p>
+            <button class="btn-red" onclick="addToCart('باقة المحترفين ', 199)">أضف للسلة</button>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <a href="الرئيسيه.html" class="bnav-item"><p>الرئيسية</p></a>
+    <a href="المتجر.html" class="bnav-item"><p>المتجر</p></a>
+    <a href="العروض.html" class="bnav-item"><p>العروض</p></a>
+    <a href="السله.html" class="bnav-item"><p>السلة (<span id="cnt">0</span>)</p></a>
+    <a href="الخدمات.html" class="bnav-item"><p>الخدمات</p></a>
+    <a href="من_نحن.html" class="bnav-item"><p>من نحن</p></a>
+    <a href="تواصل.html" class="bnav-item"><p>تواصل</p></a>
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem('musiqati_cart')) || [];
+    if (localStorage.getItem('musiqati_light') === 'true') document.body.classList.add('light');
+    document.body.style.fontSize = (localStorage.getItem('musiqati_font') || 16) + 'px';
+
+    document.addEventListener("DOMContentLoaded", function() {
+        document.getElementById('cnt').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+    });
+
+    function addToCart(name, price) {
+        let index = cart.findIndex(item => item.name === name);
+        if (index >= 0) cart[index].qty++;
+        else cart.push({ name: name, price: price, qty: 1 });
+        localStorage.setItem('musiqati_cart', JSON.stringify(cart));
+        document.getElementById('cnt').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+        alert('تم إضافة ' + name + ' إلى السلة');
+    }
+</script>
+</body>
+</html>

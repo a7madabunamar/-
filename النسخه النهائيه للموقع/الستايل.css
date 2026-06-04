@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #0A0A0F;
+    color: #F0F0F5;
+    direction: rtl;
+    padding-bottom: 90px;
+}
+body.light {
+    background: #F5F5F7;
+    color: #0A0A0F;
+}
+body.light nav, body.light .card, body.light .cart-item {
+    background: #FFFFFF;
+    border-color: rgba(0,0,0,0.1);
+}
+body.light input {
+    background: #FFFFFF;
+    color: #0A0A0F;
+    border-color: rgba(0,0,0,0.2);
+}
+nav {
+    background: #16161F;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+    height: 60px;
+}
+.logo-img {
+    height: 35px;
+    width: auto;
+    object-fit: contain;
+}
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    height: 60px;
+    background: #000000;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 999;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.bnav-item {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+.bnav-item p {
+    font-size: 0.85rem;
+    color: #F0F0F5;
+    font-weight: 600;
+    margin: 0;
+    padding: 0;
+}
+.page {
+    padding: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+h1 {
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+}
+.card {
+    background: #16161F;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+}
+.card-img {
+    font-size: 2.5rem;
+}
+.card-price {
+    color: #E63946;
+    font-weight: bold;
+    margin: 5px 0;
+}
+.btn-red {
+    background: #E63946;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+}
+.btn-settings {
+    background: rgba(255,255,255,0.1);
+    color: inherit;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.cart-item {
+    background: #16161F;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.btn-delete {
+    background: #E63946;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    background: #16161F;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}

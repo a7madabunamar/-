@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>الرئيسية</title>
+    <link rel="stylesheet" href="الستايل.css">
+</head>
+<body>
+
+<nav>
+    <img src="musiqati.png" class="logo-img">
+    <div>
+        <button class="btn-settings" onclick="toggleTheme()">☀️/🌙</button>
+        <button class="btn-settings" onclick="changeFont(2)">+</button>
+        <button class="btn-settings" onclick="changeFont(-2)">-</button>
+    </div>
+</nav>
+
+<div class="page" style="text-align: center; padding-top: 2rem;">
+    <img src="موسيقاتي الرسم المتحرك.gif" style="width: 100%; max-width: 450px; border-radius: 12px; margin-bottom: 1.5rem;">
+    <h1>متجر الالات الموسيقية</h1>
+    <p style="color: #A0A0B0; margin-bottom: 2rem;">اكتشف أفضل الالات الموسيقية مع متجر موسيقاتي الاول في بيع الالات الموسيقيه</p>
+    <a href="المتجر.html"><button class="btn-red" style="max-width: 220px;">تصفح المنتجات الان</button></a>
+</div>
+
+<div class="bottom-nav">
+    <a href="index.html" class="bnav-item"><p>الرئيسية</p></a>
+    <a href="المتجر.html" class="bnav-item"><p>المتجر</p></a>
+    <a href="العروض.html" class="bnav-item"><p>العروض</p></a>
+    <a href="السله.html" class="bnav-item"><p>السلة (<span id="cnt">0</span>)</p></a>
+    <a href="الخدمات.html" class="bnav-item"><p>الخدمات</p></a>
+    <a href="من_نحن.html" class="bnav-item"><p>من نحن</p></a>
+    <a href="تواصل.html" class="bnav-item"><p>تواصل</p></a>
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem('musiqati_cart')) || [];
+    let currentSize = parseInt(localStorage.getItem('musiqati_font')) || 16;
+    let isLight = localStorage.getItem('musiqati_light') === 'true';
+
+    document.addEventListener("DOMContentLoaded", function() {
+        applySettings();
+        document.getElementById('cnt').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+    });
+
+    function toggleTheme() {
+        isLight = !isLight;
+        localStorage.setItem('musiqati_light', isLight);
+        applySettings();
+    }
+
+    function changeFont(amount) {
+        currentSize += amount;
+        localStorage.setItem('musiqati_font', currentSize);
+        applySettings();
+    }
+
+    function applySettings() {
+        if (isLight) document.body.classList.add('light');
+        else document.body.classList.remove('light');
+        document.body.style.fontSize = currentSize + 'px';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>من نحن</title>
+    <link rel="stylesheet" href="الستايل.css">
+</head>
+<body>
+
+<nav>
+    <img src="musiqati.png" class="logo-img">
+</nav>
+
+<div class="page">
+    <h1>من نحن</h1>
+    <p style="line-height: 1.8; margin-bottom: 2rem; color: #A0A0B0;">موسيقاتي ضمان وتجربه جميله وممتعه وباسعار مناسبه وهي خيارك الاول في عالم الموسيقى ويحتوي متجرنا على جميع انواع الادوات الموسيقيه لجميع الفئات من المبتدئيين الى المترفين </p>
+    <div class="grid">
+        <div class="card">
+            <div class="card-img">🎵</div>
+            <p>جودة عاليه وممتازه وكفاله لجميع الاجهزه</p>
+        </div>
+        <div class="card">
+            <div class="card-img">🤝</div>
+            <p>دعم فني رائع وسريع بالرد </p>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <a href="الرئيسيه.html" class="bnav-item"><p>الرئيسية</p></a>
+    <a href="المتجر.html" class="bnav-item"><p>المتجر</p></a>
+    <a href="العروض.html" class="bnav-item"><p>العروض</p></a>
+    <a href="السله.html" class="bnav-item"><p>السلة (<span id="cnt">0</span>)</p></a>
+    <a href="الخدمات.html" class="bnav-item"><p>الخدمات</p></a>
+    <a href="من_نحن.html" class="bnav-item"><p>من نحن</p></a>
+    <a href="تواصل.html" class="bnav-item"><p>تواصل</p></a>
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem('musiqati_cart')) || [];
+    if (localStorage.getItem('musiqati_light') === 'true') document.body.classList.add('light');
+    document.body.style.fontSize = (localStorage.getItem('musiqati_font') || 16) + 'px';
+    document.getElementById('cnt').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>الخدمات</title>
+    <link rel="stylesheet" href="الستايل.css">
+</head>
+<body>
+
+<nav>
+    <img src="musiqati.png" class="logo-img">
+</nav>
+
+<div class="page">
+    <h1>خدمات الصيانة </h1>
+    <div class="grid">
+        <div class="card">
+            <div class="card-img">🔧</div>
+            <p>تغيير الاوتار </p>
+            <p class="card-price">8 دنانير</p>
+        </div>
+        <div class="card">
+            <div class="card-img">⚙️</div>
+            <p>ضبط اعدادات الالات الموسيقيه</p>
+            <p class="card-price">15 دينار</p>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <a href="index.html" class="bnav-item"><p>الرئيسية</p></a>
+    <a href="المتجر.html" class="bnav-item"><p>المتجر</p></a>
+    <a href="العروض.html" class="bnav-item"><p>العروض</p></a>
+    <a href="السله.html" class="bnav-item"><p>السلة (<span id="cnt">0</span>)</p></a>
+    <a href="الخدمات.html" class="bnav-item"><p>الخدمات</p></a>
+    <a href="من_نحن.html" class="bnav-item"><p>من نحن</p></a>
+    <a href="تواصل.html" class="bnav-item"><p>تواصل</p></a>
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem('musiqati_cart')) || [];
+    if (localStorage.getItem('musiqati_light') === 'true') document.body.classList.add('light');
+    document.body.style.fontSize = (localStorage.getItem('musiqati_font') || 16) + 'px';
+    document.getElementById('cnt').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+</script>
+</body>
+</html>

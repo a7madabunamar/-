@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>تواصل معنا</title>
+    <link rel="stylesheet" href="الستايل.css">
+</head>
+<body>
+
+<nav>
+    <img src="musiqati.png" class="logo-img">
+</nav>
+
+<div class="page" style="text-align: center;">
+    <h1>تواصل معنا</h1>
+    <p style="color: #A0A0B0; margin-bottom: 2rem;">يسعدنا تواصلك معنا في اي وقت واي مكان لكي تقوم بالاستفسار او الشكاوي او الخدمات وكل ما تحتاج اليه في الشركه ولا تخف سنقوم بالرد السريع</p>
+    
+    <div class="grid">
+        <div class="card" style="padding: 1.5rem;">
+            <div class="card-img">📞</div>
+            <h3 style="margin: 10px 0; color: #E63946;">رقم الهاتف</h3>
+            <p style="font-size: 1.1rem; direction: ltr; font-weight: bold;">07977*****
+                07724*****
+                07853*****
+            </p>
+        </div>
+        
+        <div class="card" style="padding: 1.5rem;">
+            <div class="card-img">✉️</div>
+            <h3 style="margin: 10px 0; color: #E63946;">البريد الإلكتروني</h3>
+            <p style="font-size: 1rem; font-weight: bold; word-break: break-all;">mosiqati@gmail.com</p>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <a href="الرئيسيه.html" class="bnav-item"><p>الرئيسية</p></a>
+    <a href="المتجر.html" class="bnav-item"><p>المتجر</p></a>
+    <a href="العروض.html" class="bnav-item"><p>العروض</p></a>
+    <a href="السله.html" class="bnav-item"><p>السلة (<span id="cnt">0</span>)</p></a>
+    <a href="الخدمات.html" class="bnav-item"><p>الخدمات</p></a>
+    <a href="من_نحن.html" class="bnav-item"><p>من نحن</p></a>
+    <a href="تواصل.html" class="bnav-item"><p>تواصل</p></a>
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem('musiqati_cart')) || [];
+    if (localStorage.getItem('musiqati_light') === 'true') document.body.classList.add('light');
+    document.body.style.fontSize = (localStorage.getItem('musiqati_font') || 16) + 'px';
+    document.getElementById('cnt').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+</script>
+</body>
+</html>
